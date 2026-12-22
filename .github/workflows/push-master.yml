@@ -10,7 +10,7 @@ on:
 # devops-workflows repo, so the steps are inlined with public actions only.
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: arc-standard
     concurrency:
       group: push-master-build-image
       cancel-in-progress: true

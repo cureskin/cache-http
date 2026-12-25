@@ -21,10 +21,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
-      - name: Log in to Docker Hub
-        uses: cureskin/devops-workflows/.github/actions/docker-login@main
+      - name: Log in to Docker Hub (OIDC)
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        env:
+          DOCKERHUB_OIDC_CONNECTIONID: ${{ vars.DOCKER_OIDC_CONNECTION_ID }}
         with:
-          docker-oidc-connection-id: ${{ vars.DOCKER_OIDC_CONNECTION_ID }}
+          username: healloinc
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4

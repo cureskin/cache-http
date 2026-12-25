@@ -23,6 +23,8 @@ jobs:
 
       - name: Log in to Docker Hub
         uses: cureskin/devops-workflows/.github/actions/docker-login@main
+        with:
+          docker-oidc-connection-id: ${{ vars.DOCKER_OIDC_CONNECTION_ID }}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4

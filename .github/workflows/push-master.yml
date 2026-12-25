@@ -23,9 +23,6 @@ jobs:
 
       - name: Log in to Docker Hub
         uses: cureskin/devops-workflows/.github/actions/docker-login@main
-        with:
-          docker-username: ${{ secrets.DOCKER_HUB_USERNAME }}
-          docker-password: ${{ secrets.DOCKER_HUB_PASSWORD }}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
